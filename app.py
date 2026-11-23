@@ -102,6 +102,8 @@ def search_images(query):
 
 def is_image_search_request(message):
 
+    message = message.lower().strip()
+
     keywords = [
         "show me images",
         "show images",
@@ -121,9 +123,13 @@ def is_image_search_request(message):
         "get photos"
     ]
 
-    message = message.lower().strip()
+    image_words = ["image", "images", "picture", "pictures",
+                   "photo", "photos"]
 
-    return any(keyword in message for keyword in keywords)
+    return (
+        any(keyword in message for keyword in keywords)
+        or any(message.endswith(word) for word in image_words)
+    )
 
 # ==========================================
 # EXTRACT IMAGE SEARCH QUERY
@@ -816,6 +822,46 @@ def chatbot(message, history, rag_data):
     updated_rag_data = rag_data
 
     try:
+                # ----------------------------------
+        # IMAGE SEARCH ROUTING
+        # ----------------------------------
+
+        if is_image_search_request(user_text):
+
+            # Remove image-related words to get the search topic
+            query = user_text.lower()
+
+            for word in [
+                "show me", "show", "find", "search for",
+                "search", "display", "get", "images",
+                "image", "pictures", "picture",
+                "photos", "photo", "of"
+            ]:
+                query = query.replace(word, "")
+
+            query = query.strip()
+
+            results = search_images(query)
+
+            if not results:
+                return (
+                    f"No images found for {query}. Please try another search.",
+                    updated_rag_data
+                )
+
+            image_markdown = f"### Images of {query.title()}\n\n"
+
+            for item in results:
+                image_markdown += (
+                    f"![{item['title']}]({item['image_url']})\n\n"
+                    f"**{item['title']}**\n\n"
+                    f"Artist: {item['artist']}\n\n"
+                    f"License: {item['license']}\n\n"
+                    f"[View original image]({item['source_url']})\n\n"
+                    "---\n\n"
+                )
+
+            return image_markdown, updated_rag_data
 
         # Process newly attached PDFs
         if uploaded_files:
