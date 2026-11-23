@@ -980,6 +980,180 @@ USER QUESTION:
             "Something went wrong. Please try again.",
             updated_rag_data
         )
+    
+# ==========================================
+# UI REDESIGN: PREMIUM GRADIENT THEME
+# ==========================================
+
+custom_css =  """
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+.gradio-container {
+    font-family: 'Inter', sans-serif !important;
+    background:
+        radial-gradient(ellipse at top left, #312e81 0%, transparent 40%),
+        radial-gradient(ellipse at bottom right, #581c87 0%, transparent 40%),
+        #0b1020 !important;
+    color: #f8fafc !important;
+}
+
+.gradio-container .main {
+    max-width: 1200px !important;
+}
+
+#main-header {
+    text-align: center;
+    padding: 30px 20px;
+    margin-bottom: 20px;
+}
+
+#main-header h1 {
+    font-size: 38px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #60a5fa, #a78bfa, #f0abfc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+#main-header p {
+    color: #cbd5e1;
+    font-size: 15px;
+}
+
+#chat-area {
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    border-radius: 22px;
+    padding: 16px;
+    background: rgba(30, 41, 59, 0.65);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+}
+
+footer {
+    display: none !important;
+}
+
+/* SIDEBAR DESIGN */
+
+/* PASTE THE NEW SIDEBAR CSS HERE */
+
+#app-sidebar {
+    background: linear-gradient(
+        180deg,
+        rgba(49, 46, 129, 0.45),
+        rgba(30, 27, 75, 0.35)
+    );
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    border-radius: 20px;
+    padding: 22px;
+    min-height: 85vh;
+}
+
+.sidebar-content h2 {
+    font-size: 25px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.sidebar-item {
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 10px;
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-footer {
+    color: #a78bfa;
+    font-size: 13px;
+    margin-top: 30px;
+}
+/* WELCOME CARD */
+#welcome-card {
+    background: linear-gradient(
+        135deg,
+        rgba(49, 46, 129, 0.65),
+        rgba(88, 28, 135, 0.55)
+    ) !important;
+    border: 1px solid rgba(167, 139, 250, 0.5) !important;
+    border-radius: 18px !important;
+    padding: 22px !important;
+    margin: 20px 0 !important;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3) !important;
+}
+
+#welcome-card > div {
+    background: transparent !important;
+}
+
+#welcome-card table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#welcome-card th,
+#welcome-card td {
+    background: transparent !important;
+    border-color: rgba(167, 139, 250, 0.4) !important;
+    padding: 12px;
+}
+
+#welcome-card h3 {
+    color: #c4b5fd !important;
+}
+/* CHAT MESSAGE DESIGN */
+.message {
+    border-radius: 16px !important;
+    padding: 12px 16px !important;
+    margin: 8px 0 !important;
+}
+
+.message.user {
+    border: 1px solid rgba(96, 165, 250, 0.35) !important;
+}
+
+.message.bot {
+    border: 1px solid rgba(167, 139, 250, 0.3) !important;
+}
+
+/* CHAT INPUT */
+textarea {
+    border-radius: 14px !important;
+}
+/* PREMIUM CHAT INPUT */
+textarea {
+    background: rgba(15, 23, 42, 0.85) !important;
+    color: #f8fafc !important;
+    border: 1px solid rgba(167, 139, 250, 0.4) !important;
+    border-radius: 16px !important;
+    padding: 14px !important;
+}
+
+textarea:focus {
+    border-color: #a78bfa !important;
+    box-shadow: 0 0 15px rgba(167, 139, 250, 0.25) !important;
+}
+
+textarea::placeholder {
+    color: #94a3b8 !important;
+}
+/* SEND BUTTON */
+button[aria-label="Submit"] {
+    background: linear-gradient(135deg, #6366f1, #a855f7) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 12px !important;
+    transition: all 0.3s ease !important;
+}
+
+button[aria-label="Submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(139, 92, 246, 0.4) !important;
+}
+
+"""
+
 
         
 
@@ -987,35 +1161,67 @@ USER QUESTION:
 # 11. GRADIO CHAT INTERFACE
 # ==========================================
 
-with gr.Blocks() as demo:
+with gr.Blocks(css=custom_css, theme=gr.themes.Soft()) as demo:
+    with gr.Row():
+        with gr.Column(scale=1, min_width=220, elem_id="app-sidebar"):
+            gr.HTML("""
+                <div class="sidebar-content">
+                    <h2>✨ AI Studio</h2>
+                    <p class="sidebar-subtitle">Your intelligent workspace</p>
+                    <hr>
+                    <h3>TOOLS</h3>
+                    <div class="sidebar-item">💬 General AI Chat</div>
+                    <div class="sidebar-item">📄 PDF Document Q&A</div>
+                    <div class="sidebar-item">🖼️ Image Search</div>
+                    <div class="sidebar-item">🤖 AI Agent</div>
+                    <hr>
+                    <p class="sidebar-footer">Powered by Gemini AI</p>
+                </div>
+            """)
 
-    gr.Markdown("# My AI Chatbot")
+        with gr.Column(scale=4):
+                   
+            gr.HTML("""
+                <div id="main-header">
+                    <h1>My AI Chatbot</h1>
+                    <p>Your intelligent AI workspace — Chat, Analyze, and Explore.</p>
+                </div>
+            """)
 
-    gr.Markdown(
-        "Ask anything or attach one or more PDFs "
-        "using the + button."
-    )
+            # Per-browser-session document storage
+            rag_state = gr.State(value=None)
+            gr.Markdown(
+    """
+    ### 👋 Welcome to AI Studio!
+    Your AI workspace is ready. What would you like to do today?
 
-    # Per-browser-session document storage
-    rag_state = gr.State(value=None)
+    | Feature | What you can do |
+    |---|---|
+    | 💬 General Chat | Ask questions and explore ideas |
+    | 📄 PDF Assistant | Upload PDFs and ask questions |
+    | 🖼️ Image Search | Find images from Wikimedia Commons |
+    | 🤖 AI Agent | Solve calculations and search documents |
+    """,
+    elem_id="welcome-card"
+)
 
-    gr.ChatInterface(
-        fn=chatbot,
-        multimodal=True,
-        textbox=gr.MultimodalTextbox(
-            file_types=[".pdf"],
-            file_count="multiple",
-            sources=["upload"],
-            placeholder="Message your AI assistant..."
-        ),
-        additional_inputs=[rag_state],
-        additional_outputs=[rag_state],
-        title="Chat with your AI assistant",
-        description=(
-            "Chat normally or upload PDFs using the + button "
-            "to ask questions about your documents."
-        )
-    )
+            gr.ChatInterface(
+                fn=chatbot,
+                multimodal=True,
+                textbox=gr.MultimodalTextbox(
+                    file_types=[".pdf"],
+                    file_count="multiple",
+                    sources=["upload"],
+                    placeholder="Message your AI assistant..."
+                ),
+                additional_inputs=[rag_state],
+                additional_outputs=[rag_state],
+                title="Chat with your AI assistant",
+                description=(
+                    "Chat normally or upload PDFs using the + button "
+                    "to ask questions about your documents."
+                )
+            )
 
 
 # ==========================================
